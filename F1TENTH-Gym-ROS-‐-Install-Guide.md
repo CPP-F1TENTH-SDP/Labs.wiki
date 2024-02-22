@@ -37,10 +37,9 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
    ```
 2. ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
    ```
+   The above can be copied & pasted to run both, then run:
    ```
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
    ```
@@ -127,12 +126,11 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
    ```
    rocker --nvidia --x11 --volume .:/sim_ws/src/f1tenth_gym_ros/Users/<USERNAME>/f1tenth_gym_ros -- f1tenth_gym_ros
    ```
-3. ```
+2. ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
    ```
+   The above can be copied & pasted to run both, then run:
    ```
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
    ```
