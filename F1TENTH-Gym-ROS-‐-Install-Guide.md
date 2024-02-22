@@ -8,6 +8,7 @@ https://github.com/f1tenth/f1tenth_gym_ros
 Download:
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [Git](https://git-scm.com/downloads)
+- [WSL](https://www.microsoft.com/store/productId/9P9TQF7MRM4R?ocid=pdpshare) from Microsoft Store
 
 ## Windows Terminal (Optional)
 This is not required but may provide a better experience with tabs.
@@ -19,7 +20,9 @@ Change the default Windows Console to the new Windows Terminal in `Settings > De
 
 Now whenever opening PowerShell, it will use the new Windows Terminal.
 
-## Non-NVIDIA Install
+## noVNC Install
+_**Fastest and easiest install. Access the simulation from your web browser.**_
+
 1. Open PowerShell/Terminal and run:
    ```
    git clone https://github.com/f1tenth/f1tenth_gym_ros
@@ -32,7 +35,7 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
    docker compose up
    ```
 
-## Non-NVIDIA Launch
+## noVNC Launch
 1. Have Docker Desktop running:
    ```
    docker exec -it f1tenth_gym_ros-sim-1 /bin/bash
@@ -45,13 +48,19 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
    ```
 3. Go to: http://localhost:8080/vnc.html
 
-## NVIDIA Install
-1. Open PowerShell/Terminal and run:
+## iGPU/NVIDIA Install (Recommended)
+_**Use this method to launch the simulation with an integrated GPU or NVIDIA GPU.**_
+
+1. Install WSL from the [Microsoft Store](https://www.microsoft.com/store/productId/9P9TQF7MRM4R?ocid=pdpshare)
+
+   OR 
+
+   Open PowerShell/Terminal and run:
    ```
    wsl --install
    ```
-   This will install WSL and Ubuntu. The install time for Ubuntu will vary depending on internet speed. After Ubuntu is installed, you will be prompted to restart the system.
-2. Just like step 1, the install of Ubuntu-20.04 will vary with internet speed.
+   The above command will install both WSL and Ubuntu. Use the Microsoft Store to only install WSL.
+2. Install Ubuntu 20.04 using the following command:
    ```
    wsl.exe --install Ubuntu-20.04
    ```
@@ -113,7 +122,7 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
    ```
    The installation is now complete.
 
-## NVIDIA Launch
+## iGPU/NVIDIA Launch
 1. Have Docker Desktop running:
    ```
    bash
@@ -121,14 +130,27 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
    ```
    . ~/rocker_venv/bin/activate
    ```
-   This command is based on the assumption that the files from `git clone https://github.com/f1tenth/f1tenth_gym_ros`, are in `C:\Users\<USERNAME>\f1tenth_gym_ros`.
    Replace `<USERNAME>` with your Windows username. You can find this by opening PowerShell/Terminal.
+
+   **iGPU:**
+   ```
+   rocker --x11 --volume .:/sim_ws/src/f1tenth_gym_ros/Users/<USERNAME>/f1tenth_gym_ros -- f1tenth_gym_ros
+   ```
+   **NVIDIA:**
    ```
    rocker --nvidia --x11 --volume .:/sim_ws/src/f1tenth_gym_ros/Users/<USERNAME>/f1tenth_gym_ros -- f1tenth_gym_ros
-   ```
+   ```   
+   The rocker command is based on the assumption that the files from `git clone https://github.com/f1tenth/f1tenth_gym_ros`, are in `C:\Users\<USERNAME>\f1tenth_gym_ros`.
 2. ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 
    ```
+
+### Launch Recommendation
+It is recommended to save a .txt or VSCode file with your personal username. This will allow you to copy and paste the commands to launch the simulation.
+
+Here is an example:
+
+![image](https://github.com/CPP-F1TENTH-SDP/Labs/assets/135196190/285e66c4-6fea-4f38-8225-b8fe7522f187)
