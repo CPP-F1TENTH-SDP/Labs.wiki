@@ -8,7 +8,6 @@ https://github.com/f1tenth/f1tenth_gym_ros
 Download:
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [Git](https://git-scm.com/downloads)
-- [WSL](https://www.microsoft.com/store/productId/9P9TQF7MRM4R?ocid=pdpshare) from Microsoft Store
 
 ## Windows Terminal (Optional)
 This is not required but may provide a better experience with tabs.
