@@ -38,6 +38,7 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
 2. ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
+
    ```
    The above can be copied & pasted to run both, then run:
    ```
@@ -129,6 +130,7 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
 2. ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
+
    ```
    The above can be copied & pasted to run both, then run:
    ```
