@@ -4,16 +4,23 @@
 **_Note: Docker container self-destructs after closing simulation, you need to drag & drop the `<node>` folder into `src` every time._**
 1. Download `<node>`.zip and unzip the folder.
 2. Open a PowerShell/Terminal and follow [iGPU/NVIDIA Launch](https://github.com/CPP-F1TENTH-SDP/Labs/wiki/F1TENTH-Gym-ROS-%E2%80%90-Install-Guide#igpunvidia-launch), 🛑**STOP** after:
+
+   iGPU:
+   ```
+   rocker --x11 --volume .:/sim_ws/src/f1tenth_gym_ros/Users/<USERNAME>/f1tenth_gym_ros -- f1tenth_gym_ros
+   ```
+   NVIDIA:
    ```
    rocker --nvidia --x11 --volume .:/sim_ws/src/f1tenth_gym_ros/Users/<USERNAME>/f1tenth_gym_ros -- f1tenth_gym_ros
-   ```
+   ```   
 3. Run:
    ```
    tmux
    ```
 4. After `tmux`, hit `CTRL + B, then C`. You now have 2 bash instances.
-   _Note: For tmux, don't use CTRL for the key after 'then'. More commands visit: https://tmuxcheatsheet.com/_
-5. Hit `CTRL + B, then P` (it should be in bash 0). Launch the simulation using:
+
+   _Note: Do not use CTRL for the key after 'then'. For more tmux commands visit: https://tmuxcheatsheet.com/_
+5. Hit `CTRL + B, then P` (bash 0). Launch the simulation using:
    ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
@@ -24,7 +31,7 @@
 7. In `sim_ws`, there is a folder named `src`. Drag & drop the unzipped <node> folder into the `src` folder.
     
    **Be sure that you are dragging the _folder_ into `src` and not the contents of the folder.**
-8. Hit `CTRL + B, then N` (it should be in bash 1) & run:
+8. Hit `CTRL + B, then N` (bash 1) & run:
    ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
