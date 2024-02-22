@@ -1,34 +1,9 @@
-**_NOTE: Some code blocks contain multiple lines with appropriate spacing. This allows you to copy and paste in PowerShell/Terminal and run multiple commands at once. To paste RIGHT click in PowerShell/Terminal._**
-
-## Non-NVIDIA Node Launch
-1. Download `<node>`.zip and unzip the folder.
-2. Launch the simulation. ([Non-NVIDIA Launch](https://github.com/CPP-F1TENTH-SDP/Labs/wiki/F1TENTH-Gym-ROS-%E2%80%90-Install-Guide#non-nvidia-launch))
-3. In Docker Desktop, go to sim 1 container and click on the vertical ellipsis, then "View Files". Under "Files", find the folder `sim_ws`.
-4. In `sim_ws`, there is a folder named `src`. Drag & drop the unzipped <node> folder into the `src` folder.
-
-   **Be sure that you are dragging the _folder_ into `src` and not the contents of the folder.**
-5. Open another PowerShell/Terminal and run:
-   ```
-   source /opt/ros/foxy/setup.bash
-   source install/local_setup.bash
-   colcon build
-
-   ```
-6. Rerun:
-   ```
-   source /opt/ros/foxy/setup.bash
-   source install/local_setup.bash
-
-   ```
-7. Then, run `<node>` using:
-   ```
-   ros2 run <node> <node>
-   ```
+**_NOTE: Some code blocks contain multiple lines with appropriate spacing. This allows you to copy and paste in PowerShell/Terminal and run multiple commands at once. To paste, RIGHT click in PowerShell/Terminal._**
    
-## NVIDIA Node Launch
-**_Note: Docker container self-destructs after closing sim, you'll have to drag & drop the `<node>` folder into `src` each time._**
+## iGPU/NVIDIA Node Launch
+**_Note: Docker container self-destructs after closing simulation, you need to drag & drop the `<node>` folder into `src` every time._**
 1. Download `<node>`.zip and unzip the folder.
-2. Open a PowerShell/Terminal and follow [NVIDIA Launch](https://github.com/CPP-F1TENTH-SDP/Labs/wiki/F1TENTH-Gym-ROS-%E2%80%90-Install-Guide#nvidia-launch), **STOP** after:
+2. Open a PowerShell/Terminal and follow [iGPU/NVIDIA Launch](https://github.com/CPP-F1TENTH-SDP/Labs/wiki/F1TENTH-Gym-ROS-%E2%80%90-Install-Guide#igpunvidia-launch), 🛑**STOP** after:
    ```
    rocker --nvidia --x11 --volume .:/sim_ws/src/f1tenth_gym_ros/Users/<USERNAME>/f1tenth_gym_ros -- f1tenth_gym_ros
    ```
@@ -66,7 +41,32 @@
     ```
     ros2 run <node> <node>
     ```
-    
+
+## noVNC Node Launch
+1. Download `<node>`.zip and unzip the folder.
+2. Launch the simulation by following [noVNC Launch](https://github.com/CPP-F1TENTH-SDP/Labs/wiki/F1TENTH-Gym-ROS-%E2%80%90-Install-Guide#novnc-launch).
+3. In Docker Desktop, go to sim 1 container and click on the vertical ellipsis, then "View Files". Under "Files", find the folder `sim_ws`.
+4. In `sim_ws`, there is a folder named `src`. Drag & drop the unzipped <node> folder into the `src` folder.
+
+   **Be sure that you are dragging the _folder_ into `src` and not the contents of the folder.**
+5. Open another PowerShell/Terminal and run:
+   ```
+   source /opt/ros/foxy/setup.bash
+   source install/local_setup.bash
+   colcon build
+
+   ```
+6. Rerun:
+   ```
+   source /opt/ros/foxy/setup.bash
+   source install/local_setup.bash
+
+   ```
+7. Then, run `<node>` using:
+   ```
+   ros2 run <node> <node>
+   ```
+
 ## Keyboard Control
 1. Have the simulation launched and running.
 2. Open another window/tab of PowerShell/Terminal and run:
