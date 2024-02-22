@@ -127,7 +127,7 @@ Here is an example:
 
 ![image](https://github.com/CPP-F1TENTH-SDP/Labs/assets/135196190/285e66c4-6fea-4f38-8225-b8fe7522f187)
 
-## noVNC Install
+## noVNC Install (Fast)
 _**Fastest and easiest install. Access the simulation from your web browser.**_
 
 1. Open PowerShell/Terminal and run:
