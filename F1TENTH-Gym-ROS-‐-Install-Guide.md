@@ -1,5 +1,3 @@
-# F1TENTH Gym ROS - Install Guide
-
 ## Linux
 For those on Linux, refer to the official f1tenth_gym_ros guide.
 https://github.com/f1tenth/f1tenth_gym_ros
