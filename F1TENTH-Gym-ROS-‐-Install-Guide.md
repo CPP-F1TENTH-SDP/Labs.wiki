@@ -20,34 +20,6 @@ Change the default Windows Console to the new Windows Terminal in `Settings > De
 
 Now whenever opening PowerShell, it will use the new Windows Terminal.
 
-## noVNC Install
-_**Fastest and easiest install. Access the simulation from your web browser.**_
-
-1. Open PowerShell/Terminal and run:
-   ```
-   git clone https://github.com/f1tenth/f1tenth_gym_ros
-   ```
-2. ```
-   cd f1tenth_gym_ros
-   ```
-3. Have Docker Desktop running:
-   ```
-   docker compose up
-   ```
-
-## noVNC Launch
-1. Have Docker Desktop running:
-   ```
-   docker exec -it f1tenth_gym_ros-sim-1 /bin/bash
-   ```
-2. ```
-   source /opt/ros/foxy/setup.bash
-   source install/local_setup.bash
-   ros2 launch f1tenth_gym_ros gym_bridge_launch.py
-
-   ```
-3. Go to: http://localhost:8080/vnc.html
-
 ## iGPU/NVIDIA Install (Recommended)
 _**Use this method to launch the simulation with an integrated GPU or NVIDIA GPU.**_
 
@@ -154,3 +126,31 @@ It is recommended to save a .txt or VSCode file with your personal username. Thi
 Here is an example:
 
 ![image](https://github.com/CPP-F1TENTH-SDP/Labs/assets/135196190/285e66c4-6fea-4f38-8225-b8fe7522f187)
+
+## noVNC Install
+_**Fastest and easiest install. Access the simulation from your web browser.**_
+
+1. Open PowerShell/Terminal and run:
+   ```
+   git clone https://github.com/f1tenth/f1tenth_gym_ros
+   ```
+2. ```
+   cd f1tenth_gym_ros
+   ```
+3. Have Docker Desktop running:
+   ```
+   docker compose up
+   ```
+
+## noVNC Launch
+1. Have Docker Desktop running:
+   ```
+   docker exec -it f1tenth_gym_ros-sim-1 /bin/bash
+   ```
+2. ```
+   source /opt/ros/foxy/setup.bash
+   source install/local_setup.bash
+   ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+
+   ```
+3. Go to: http://localhost:8080/vnc.html
