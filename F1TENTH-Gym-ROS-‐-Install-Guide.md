@@ -1,4 +1,4 @@
-**_NOTE: Some code blocks contain multiple lines with appropriate spacing. This allows you to copy and paste in PowerShell/Terminal and run multiple commands at once. To paste RIGHT click in PowerShell/Terminal._**
+**_NOTE: Some code blocks contain multiple lines with appropriate spacing. This allows you to copy and paste in PowerShell/Terminal and run multiple commands at once. To paste, RIGHT click in PowerShell/Terminal._**
 
 ## Linux
 For those on Linux, refer to the official f1tenth_gym_ros guide.
