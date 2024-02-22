@@ -38,11 +38,8 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
 2. ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
-
-   ```
-   The above can be copied & pasted to run both, then run:
-   ```
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+
    ```
 3. Go to: http://localhost:8080/vnc.html
 
@@ -130,9 +127,6 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
 2. ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
-
-   ```
-   The above can be copied & pasted to run both, then run:
-   ```
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+
    ```
