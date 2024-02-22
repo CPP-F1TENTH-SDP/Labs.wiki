@@ -162,5 +162,7 @@ Lab #4 requires a different map compared to the one we use. You can download the
    ```
 ❗ Issues:
 Map does not change after editing `sim.yaml`.
+
 You may be editing a different .yaml file. 
+
 To edit the correct one, in Docker Desktop, view files of active container, go to source, build, f1tenth gym ros, and config. In the `config` folder there is the `sim.yaml` file, edit it and repeat steps 5 & 6. If the lidar sensors (colored walls) is different than the map outline, restart your docker simulator.
