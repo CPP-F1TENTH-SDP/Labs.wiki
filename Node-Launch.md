@@ -1,3 +1,5 @@
+**_NOTE: Some code blocks contain multiple lines with appropriate spacing. This allows you to copy and paste in PowerShell/Terminal and run multiple commands at once. To paste RIGHT click in PowerShell/Terminal._**
+
 ## Non-NVIDIA Node Launch
 1. Download `<node>`.zip and unzip the folder.
 2. Launch the simulation. ([Non-NVIDIA Launch](https://github.com/CPP-F1TENTH-SDP/Labs/wiki/F1TENTH-Gym-ROS-%E2%80%90-Install-Guide#non-nvidia-launch))
