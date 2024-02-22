@@ -21,7 +21,7 @@ Change the default Windows Console to the new Windows Terminal in `Settings > De
 Now whenever opening PowerShell, it will use the new Windows Terminal.
 
 ## iGPU/NVIDIA Install (Recommended)
-_**Use this method to launch the simulation with an integrated GPU or NVIDIA GPU.**_
+_**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
 
 1. Install WSL from the [Microsoft Store](https://www.microsoft.com/store/productId/9P9TQF7MRM4R?ocid=pdpshare)
 
