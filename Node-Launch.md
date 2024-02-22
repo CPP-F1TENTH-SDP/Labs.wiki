@@ -8,19 +8,15 @@
 5. Open another PowerShell/Terminal and run:
    ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
-   ```
-   ```
    colcon build
+
    ```
 6. Rerun:
    ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
+
    ```
 7. Then, run `<node>` using:
    ```
@@ -43,12 +39,9 @@
 5. Hit `CTRL + B, then P` (it should be in bash 0). Launch the simulation using:
    ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
-   ```
-   ```
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+
    ```
 6. In Docker Desktop, go to the active container and click on the vertical ellipsis, then "View Files". Under "Files", find the folder `sim_ws`.
 7. In `sim_ws`, there is a folder named `src`. Drag & drop the unzipped <node> folder into the `src` folder.
@@ -57,19 +50,15 @@
 8. Hit `CTRL + B, then N` (it should be in bash 1) & run:
    ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
-   ```
-   ```
    colcon build
+
    ```
 9. Rerun:
    ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
+
    ```
 10. Then, run `<node>` using:
     ```
@@ -81,12 +70,9 @@
 2. Open another window/tab of PowerShell/Terminal and run:
    ```
    source /opt/ros/foxy/setup.bash
-   ```
-   ```
    source install/local_setup.bash
-   ```
-   ```
    ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
    ```
 2. To use the keyboard, make sure that the window/tab from step 2 is focused.
    2 ways to do this is:
