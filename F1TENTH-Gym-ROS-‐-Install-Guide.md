@@ -22,7 +22,8 @@ Now whenever opening PowerShell, it will use the new Windows Terminal.
 ## iGPU/NVIDIA Install (Recommended)
 _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
 
-1. Install WSL from the [Microsoft Store](https://apps.microsoft.com/detail/9p9tqf7mrm4r?hl=en-us&gl=US).
+1. Download and install Docker Desktop before installing WSL.
+2. Install WSL from the [Microsoft Store](https://apps.microsoft.com/detail/9p9tqf7mrm4r?hl=en-us&gl=US).
 
    **OR**
 
@@ -31,11 +32,11 @@ _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
    wsl --install
    ```
    The above command will install both WSL and Ubuntu. Use the Microsoft Store to only install WSL.
-2. Install Ubuntu 20.04 using the following command:
+3. Install Ubuntu 20.04 using the following command:
    ```
    wsl.exe --install Ubuntu-20.04
    ```
-3. ```
+4. ```
    wsl --set-default Ubuntu-20.04 2
    ```
    Check if Ubuntu-20.04 is default (star before Ubuntu-20.04) using:
