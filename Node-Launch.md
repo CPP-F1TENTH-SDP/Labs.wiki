@@ -92,9 +92,10 @@
    2. Maximize the simulation and move the terminal to a corner.
 
 ## Lab 2 - safety_node
-For Node Launch above, `<node>` is replaced with `safety_node`.
 
-Download safety_node.zip from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/lab2-v1.0) or [Direct Download](https://github.com/CPP-F1TENTH-SDP/Labs/releases/download/lab2-v1.0/safety_node.zip)
+Download the latest `safety_node.zip` from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
+
+_Note: The correct download has a cube icon and lists the size of the file._
 
 Run using:
 ```
@@ -102,9 +103,9 @@ ros2 run safety_node safety_node
 ```
 
 ## Lab 3 - wall_follow
-For Node Launch above, `<node>` is replaced with `wall_follow`.
+Download the latest `wall_follow.zip` from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
 
-Download wall_follow.zip from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/lab3-v1.0) or [Direct Download](https://github.com/CPP-F1TENTH-SDP/Labs/releases/download/lab3-v1.0/wall_follow.zip).
+_Note: The correct download has a cube icon and lists the size of the file._
 
 Run using:
 ```
@@ -114,7 +115,9 @@ ros2 run wall_follow wall_follow
 ## Lab 4 - gap_follow
 ⚠️**INCOMPLETE**⚠️
 
-Download gap_follow.zip from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/lab4-v1.0) or [Direct Download](https://github.com/CPP-F1TENTH-SDP/Labs/releases/download/lab4-v1.0/gap_follow.zip).
+Download the latest `gap_follow.zip` from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
+
+_Note: The correct download has a cube icon and lists the size of the file._
 
 Run using:
 ```
