@@ -28,7 +28,6 @@
 8. Hit `CTRL + B, then N` (bash 1) & run:
    ```
    colcon build
-
    ```
 9. Rerun:
    ```
