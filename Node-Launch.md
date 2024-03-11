@@ -19,7 +19,6 @@
 5. Hit `CTRL + B, then P` (bash 0). Launch the simulation using:
    ```
    ros2 launch f1tenth_gym_ros gym_bridge_launch.py
-
    ```
 6. In Docker Desktop, go to the active container and click on the vertical ellipsis, then "View Files". Under "Files", find the folder `sim_ws`.
 7. In `sim_ws`, there is a folder named `src`. Drag & drop the unzipped <node> folder into the `src` folder.
