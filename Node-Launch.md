@@ -27,14 +27,11 @@
 8. Hit `CTRL + B, then N` (bash 1) & run:
    ```
    colcon build
-   ```
-9. Rerun:
-   ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
 
    ```
-10. Then, run `<node>` using:
+9. Then, run `<node>` using:
     ```
     ros2 run <node> <node>
     ```
@@ -48,18 +45,12 @@
    **Be sure that you are dragging the _folder_ into `src` and not the contents of the folder.**
 5. Open another PowerShell/Terminal and run:
    ```
-   source /opt/ros/foxy/setup.bash
-   source install/local_setup.bash
    colcon build
-
-   ```
-6. Rerun:
-   ```
    source /opt/ros/foxy/setup.bash
    source install/local_setup.bash
 
    ```
-7. Then, run `<node>` using:
+6. Then, run `<node>` using:
    ```
    ros2 run <node> <node>
    ```
