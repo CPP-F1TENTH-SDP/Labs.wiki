@@ -76,21 +76,12 @@ _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
    After python3-venv is installed:
    ```
    mkdir -p ~/rocker_venv
-   ```
-   ```
    python3 -m venv ~/rocker_venv
-   ```
-   ```
    cd ~/rocker_venv
-   ```
-   ```
    . ~/rocker_venv/bin/activate
-   ```
-   ```
    pip install wheel
-   ```
-   ```
    pip install git+https://github.com/osrf/rocker.git
+
    ```
    The installation is now complete.
 
