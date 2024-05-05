@@ -1,5 +1,5 @@
 **_NOTE: This tutorial uses the IRON version of ROS2. Most thing ARE the same, but certain commands like /opt/ros/iron/setup.bash will be different_**. The ROS2 website has tutorials with all of these various versions. This guide hopes to make sense of certain terminology and commands.
-## Introduction:
+## Introduction
 
 -   This is the website with EVERYTHING you need to know about ROS 2:
     [[https://docs.ros.org/en/iron/index.html]{.underline}](https://docs.ros.org/en/iron/index.html).
@@ -18,7 +18,7 @@
     2 environment or else ROS 2 commands won't work. This needs to be
     done for every new terminal window.
 
-## Nodes:
+## Nodes
 
 -   A **node** is like a small unit of work or a functional block that
     helps in performing tasks within a robotic system. Think of it as a
