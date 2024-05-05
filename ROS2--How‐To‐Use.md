@@ -311,9 +311,7 @@
     -   Adding *\--feedback* at the end of the command will show the
         progress of the action
 
-## Topic Vs Service Vs Action (When to use)
-
-**RQT Console**
+## RQT Console
 
 -   **Rqt Console** is a GUI tool used to introspect log messages in ROS
     2 in a more organized manner.
