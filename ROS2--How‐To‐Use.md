@@ -1,5 +1,5 @@
 **_NOTE: This tutorial uses the IRON version of ROS2. Most thing ARE the same, but certain commands like /opt/ros/iron/setup.bash will be different_**. The ROS2 website has tutorials with all of these various versions. This guide hopes to make sense of certain terminology and commands.
-**Introduction:**
+## Introduction:
 
 -   This is the website with EVERYTHING you need to know about ROS 2:
     [[https://docs.ros.org/en/iron/index.html]{.underline}](https://docs.ros.org/en/iron/index.html).
@@ -18,7 +18,7 @@
     2 environment or else ROS 2 commands won't work. This needs to be
     done for every new terminal window.
 
-**Nodes:**
+## Nodes:
 
 -   A **node** is like a small unit of work or a functional block that
     helps in performing tasks within a robotic system. Think of it as a
@@ -51,7 +51,7 @@
     -   This will return a list of subscribers, publishers, services,
         and actions. These will be talked about more later.
 
-**Topics & RQT Graph**
+## Topics & RQT Graph
 
 -   **Publishers** are in charge of sending data from a node to a topic.
     For example, a camera node in a robot might act as a publisher,
@@ -140,7 +140,7 @@
 
     -   Shows the rate at which the node is publishing to the topic
 
-**Services:**
+## Services:
 
 -   **Services** are another method for nodes to communicate with one
     another. They are based on a call-and-response model versus the
@@ -216,7 +216,7 @@
     -   *Ex: ros2 service call /clear std_srvs/srv/Empty* will clear the
         lines left behind by the turtle
 
-**Parameters**
+## Parameters
 
 -   A **parameter** is a configuration value of a node. It\'s like the
     node's settings.
@@ -264,7 +264,7 @@
     -   *Ex: ros2 run turtlesim turtlesim_node \--ros-args
         \--params-file turtlesim.yaml*
 
-**Actions**
+## Actions
 
 -   **Actions** are one of the communication types in ROS 2 and are
     intended for long-running tasks. They consist of three parts: a
@@ -311,7 +311,7 @@
     -   Adding *\--feedback* at the end of the command will show the
         progress of the action
 
-**Topic Vs Service Vs Action (When to use)**
+## Topic Vs Service Vs Action (When to use)
 
 **RQT Console**
 
@@ -333,7 +333,7 @@
     -   The bottom is for highlighting messages that include a string
         you input. You can add more filters as well.
 
-**Launching Nodes**
+## Launching Nodes
 
 -   Using *ros2 launch* will launch all necessary nodes for the system
     instead of opening them one at a time with *ros2 run* on a new
@@ -367,7 +367,7 @@
 >
 > \])
 
-**Recording and Playing back data**
+## Recording and Playing back data
 
 -   *ros2 bag* is a command line tool for recording data published on
     topics in your system. It accumulates the data passed on any number
@@ -397,7 +397,7 @@
 
     -   This will replay the bag file
 
-**Colcon**
+## Colcon
 
 -   **Colcon** manages the development workflow of ROS projects, making
     it easier to build and test complex robotic systems.
@@ -431,7 +431,7 @@
 
     -   *Ex: source install/setup.bash*
 
-**Workspace**
+## Workspace
 
 -   The main ROS 2 installation will be the underlay for the tutorial
 
@@ -473,7 +473,7 @@
         overlay will run because the overlay has precedence over the
         contents of the underlay.
 
-**Packages**
+## Packages
 
 -   A **package** is an organizational unit for ROS 2 code. If you want
     to be able to install your code or share it with others, then you'll
