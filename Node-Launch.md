@@ -137,7 +137,7 @@ ros2 run gap_follow reactive_node
 
 ⚠️**VERY INCOMPLETE**⚠️
 
-Download the latest 'SLAM_package.zip' from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
+Download the latest `SLAM_package.zip` from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
 
 _Note: The correct download has a cube icon and lists the size of the file._
 
