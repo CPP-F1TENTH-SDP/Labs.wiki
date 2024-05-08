@@ -133,3 +133,16 @@ Run using:
 ```
 ros2 run gap_follow reactive_node
 ```
+## (NEW - 5/8/2024) Lab 6 - SLAM and Pure Pursuit 
+
+⚠️**VERY INCOMPLETE**⚠️
+
+Download the latest 'SLAM_package.zip' from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
+
+_Note: The correct download has a cube icon and lists the size of the file._
+
+Run using:
+```
+ ros2 run SLAM_package log_waypoint
+
+```
