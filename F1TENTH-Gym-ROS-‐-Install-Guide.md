@@ -19,7 +19,7 @@ Change the default Windows Console to the new Windows Terminal in `Settings > De
 
 Now whenever opening PowerShell, it will use the new Windows Terminal.
 
-## iGPU/NVIDIA Install (Recommended)
+## iGPU/NVIDIA Install (Recommended) (Video Guide: https://youtu.be/AbwStv7PQ1A)
 _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
 
 1. Download and install Docker Desktop before installing WSL.
