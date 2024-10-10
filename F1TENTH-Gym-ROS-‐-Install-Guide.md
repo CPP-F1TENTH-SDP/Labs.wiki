@@ -95,7 +95,7 @@ _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
     mkdir nodes
    ```
    ```
-  mkdir scripts
+    mkdir scripts
    ```
 
    The installation is now complete.
