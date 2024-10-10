@@ -84,6 +84,17 @@ _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
    pip install git+https://github.com/osrf/rocker.git
 
    ```
+7. Make a new folder called "nodes" in your f1tenth_gym_ros folder. Open Powershell/Terminal and run:
+   ```
+    bash
+   ```
+   ```
+    cd f1tenth_gym_ros
+   ```
+   ```
+    mkdir nodes
+   ```
+
    The installation is now complete.
 
 ## iGPU/NVIDIA Launch
