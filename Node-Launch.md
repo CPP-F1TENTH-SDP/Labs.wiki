@@ -147,7 +147,7 @@ Run using:
 
 ```
 
-## Optimized launch settings and Scripts for Automatic Simulation Restart on Node Edit
+## Optimized launch settings and Scripts for Automatic Simulation Restart on Edits
 
 This will work for simulations running on both NOVNC and the iGPU/NVIDIA launch using rocker but there are slightly different steps that I explain below. 
 
