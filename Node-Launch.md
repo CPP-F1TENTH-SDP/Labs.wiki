@@ -146,3 +146,303 @@ Run using:
  ros2 run SLAM_package log_waypoint
 
 ```
+
+## Optimized launch settings and Scripts for Automatic Simulation Restart on Node Edit
+
+This will work for simulations running on both NOVNC and the iGPU/NVIDIA launch using rocker but there are slightly different steps that I explain below. 
+
+There is also an alternative to rocker only for computers with an NVIDIA GPU called the Nvidia Container Toolkit that is slightly more convenient. Steps can be found near the bottom if you are interested.
+
+**Link to Video Demo:** https://youtu.be/zE94DPURdSI
+
+Link to script + DockerFile/docker-compose.yml files: https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/v1.0_bash_scripts
+
+### Setup Steps for running the simulation on iGPU/NVIDIA or NOVNC:
+
+#### 1) Place a nodes and scripts folder inside your f1tenth_gym_ros folder on your local PC
+
+The nodes folder will hold all the nodes you want to run and the scripts folder can be downloaded from the link above. Put all the .sh files into the scripts folder.
+
+Node: If you are on an Arm MacBook (M1/M2 MacBook) replace the run_sim.sh script contents with the run_sim_for_arm_mac.sh script contents. Everything else works the same including the Dockerfile/docker-compose.yml (Tested on my M2 MacBook Air)
+
+![image](https://github.com/user-attachments/assets/09ccb62a-164f-4086-a30e-f2edfbf667f0)
+
+#### 2) Copy and Paste the configurations from the DockerFile and docker-compose.yml 
+
+The DockerFile is essentially unchanged but has an extra package called "bc" added to the apt-get install list. This "bc" package is needed in the watch scripts that we will use later.  
+The docker-compose.yml file will handle the mounting of our f1tenth_gym_ros folder to the docker container.
+
+![image](https://github.com/user-attachments/assets/1e35ec7e-416f-4f0a-919f-c4504386f892)
+
+#### 3) Run (and Close) the Docker containers using docker compose commands
+
+Command To Run for the First Time: docker compose up --build -d
+Command To Run After Building: docker compose up -d
+Closing Docker Containers: docker compose down
+
+### How to Use:
+
+#### Prereqs) Open Docker Desktop and Enter the f1tenth_gym_ros folder through Bash/WSL
+Example:
+
+![image](https://github.com/user-attachments/assets/1b3893f5-2b06-459e-b0b8-c1a38289ee12)
+
+### NOVNC to Run Simulation: 
+
+#### 1) Run the needed docker compose command to start the container
+
+If you are running this for the first time run to run all commands in the DockerFile and start containers:
+
+```bash
+docker compose up --build -d
+```
+
+If you have already run --build once you can run for a faster start: 
+```bash
+docker compose up -d
+```
+
+To close containers run: 
+```bash
+docker compose down
+```
+
+#### 2) Start the run_sim.sh script by running:
+
+If the package and nodes have different names:
+```bash
+scripts/new_sim.sh <your_package> <your_node>
+```
+If the package and node name are the same you only need to enter the name once:
+```bash
+scripts/new_sim.sh <your_node>
+```
+<node> will be any node you want to run. Example of running wall_follow  
+
+Example of Step 1 and 2:  
+![image](https://github.com/user-attachments/assets/49c7cf1e-b3b7-4f11-a27a-b78e00411dd7)
+
+After running this script you should see:
+
+![image](https://github.com/user-attachments/assets/ea6cfedd-363b-4d47-8dbb-07c922291b72)
+
+#### 3) Open http://localhost:8080/vnc_lite.html on an internet browser (The script should handle this step for you)
+
+It should look like this:
+![image](https://github.com/user-attachments/assets/a8749640-184a-45bb-9e26-25ab4e45054a)
+
+
+#### 4) Use tmux kill-session and Ctrl + C to exit when finished
+
+```bash
+tmux kill-session
+```
+
+![image](https://github.com/user-attachments/assets/91ed0a2f-dc96-4598-b1f6-78dd7b05fa51)
+
+![image](https://github.com/user-attachments/assets/1b835b02-4f1d-4e89-b802-972b8557745e)
+
+#### Extra Notes)
+
+**Make New Terminals:** Use "Ctrl + b" + "c" to create a new terminal using Tmux. This terminal will already be sourced and can run any ros2 command
+
+![image](https://github.com/user-attachments/assets/8cc8fc1f-d42e-4829-9dbc-67b98a70ef2a)
+
+### iGPU/NVIDIA to Run Simulation
+
+#### 1) Run these 2 commands manually or through the setup_sim.sh script in the scripts folder:
+
+```bash
+. ~/rocker_venv/bin/activate
+rocker --nvidia --x11 --volume .:/sim_ws/src/f1tenth_gym_ros --volume /mnt/c/Users/<YOUR_USER>/f1tenth_gym_ros/scripts:/sim_ws --volume /mnt/c/Users/<YOUR_USER>/f1tenth_gym_ros/nodes:/sim_ws/src/nodes -- f1tenth_gym_ros
+```
+<YOUR_USER> is the user on your PC
+#### 2) Run the run_sim.sh script by running:
+
+if the node and package name are different enter:
+```bash
+./run_sim.sh <package> <node> rocker
+```
+If the node and package name are the same enter: 
+```bash
+./run_sim.sh <node> rocker
+```
+
+<node> will be any node you want to run.  
+
+Example of running wall_follow  
+![image](https://github.com/user-attachments/assets/5a7e16c9-adbb-4713-a70a-9014ccb5fef4)
+
+After running this script you should see:  
+
+![image](https://github.com/user-attachments/assets/ea6cfedd-363b-4d47-8dbb-07c922291b72) 
+
+RViz2 will also open on your computer  
+![image](https://github.com/user-attachments/assets/e3505176-7fb8-43f1-904a-f9ce0a8bdcdb)
+
+#### 3) Use tmux kill-session and Ctrl + C to exit when finished
+
+```bash
+tmux kill-session
+```
+
+![image](https://github.com/user-attachments/assets/91ed0a2f-dc96-4598-b1f6-78dd7b05fa51)
+
+![image](https://github.com/user-attachments/assets/1b835b02-4f1d-4e89-b802-972b8557745e)
+
+You can also enter exit to go back to the bash terminal:
+```bash
+exit
+```
+
+![image](https://github.com/user-attachments/assets/cf8eeea2-b232-4a62-ba31-6c5af01241e2)
+
+#### Extra Notes)
+
+**Make New Terminals:** Use "Ctrl + b" + "c" to create a new terminal using Tmux. This terminal will already be sourced and can run any ros2 command
+
+![image](https://github.com/user-attachments/assets/8cc8fc1f-d42e-4829-9dbc-67b98a70ef2a)
+
+
+**### Rocker Alternative for NVIDIA GPU Users ONLY**
+
+### Nvidia Container Toolkit Setup
+
+#### Prerequisites: Update the NVIDIA drivers for your GPU - https://www.nvidia.com/en-us/drivers/ 
+
+Link to Guide/Demo Video: https://youtu.be/gt_lfLW8lA0 
+
+#### Step 1: Install Docker on your WSL/Ubuntu Environment
+
+In order to use the nvidia-container-toolkit we need to have docker in our WSL environment as just running Docker Desktop on our Windows Machine won't give Docker access to our gpu.  
+
+All commands are from the installation steps here: https://docs.docker.com/engine/install/ubuntu/ 
+
+**Open up command prompt and enter the following commands:**
+
+```bash
+bash
+```
+
+```bash
+sudo apt-get update
+```
+
+```bash
+sudo apt-get install ca-certificates curl
+```
+
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+```
+
+```bash
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+```
+
+```bash
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
+
+```bash
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+```bash
+sudo apt-get update
+```
+
+```bash
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Note: If you have any issues with running docker commands without the sudo prefix in front follow the instructions here: https://docs.docker.com/engine/install/linux-postinstall/
+
+## Step 2: Installing the Nvidia Container Toolkit 
+
+Official Documentation: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+
+**Enter the following commands:** 
+
+```bash
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+```
+
+```bash
+sudo apt-get update
+```
+
+```bash
+sudo apt-get install -y nvidia-container-toolkit
+```
+
+```bash
+sudo nvidia-ctk runtime configure --runtime=docker
+```
+
+```bash
+sudo systemctl restart docker
+```
+
+#### Step 3: Verify that Docker has access to your GPU
+
+Enter the command
+
+```bash
+nvidia-smi
+```
+
+#### Step 4: Edit the docker-compose.yml (and run_sim.sh file if you are using my scripts) 
+
+I provided the files in this GitHub repository all that is needed is for you to copy-paste the new code in if you followed my previous guide to installing scripts that you can use in the docker container.
+
+#### Step 5: Running the simulation
+
+First start all the containers with the following command:
+
+```bash
+docker compose up -d
+```
+
+**If using an internet browser to view the simulation through NOvnc enter the command:**
+```bash
+scripts/run_sim.sh <your_package> <your_node> novnc 
+```
+
+**If running the RViz2 simulator directy on your PC enter the command:**
+```bash
+scripts/run_sim.sh <your_package> <your_node> local
+```
+
+**Note: If the package and node executable have the same exact name which is the case for the safety_node and wall_follow_node you can enter**
+```bash
+scripts/run_sim.sh wall_follow <local or novnc here>
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
