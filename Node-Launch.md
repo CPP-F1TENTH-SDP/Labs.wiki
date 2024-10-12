@@ -189,7 +189,7 @@ Example:
 
 ### NOVNC to Run Simulation: 
 
-1) Run the needed docker compose command to start the container
+**1) Run the needed docker compose command to start the container**
 
 If you are running this for the first time run to run all commands in the DockerFile and start containers:
 
@@ -207,7 +207,7 @@ To close containers run:
 docker compose down
 ```
 
-2) Start the run_sim.sh script by running:
+**2) Start the run_sim.sh script by running:**
 
 If the package and nodes have different names:
 ```bash
@@ -226,13 +226,13 @@ After running this script you should see:
 
 ![image](https://github.com/user-attachments/assets/ea6cfedd-363b-4d47-8dbb-07c922291b72)
 
-3) Open http://localhost:8080/vnc_lite.html on an internet browser (The script should handle this step for you)
+**3) Open http://localhost:8080/vnc_lite.html on an internet browser (The script should handle this step for you)**
 
 It should look like this:
 ![image](https://github.com/user-attachments/assets/a8749640-184a-45bb-9e26-25ab4e45054a)
 
 
-4) Use tmux kill-session and Ctrl + C to exit when finished
+**4) Use tmux kill-session and Ctrl + C to exit when finished**
 
 ```bash
 tmux kill-session
@@ -242,7 +242,7 @@ tmux kill-session
 
 ![image](https://github.com/user-attachments/assets/1b835b02-4f1d-4e89-b802-972b8557745e)
 
-#### Extra Notes)
+**Extra Notes)**
 
 **Make New Terminals:** Use "Ctrl + b" + "c" to create a new terminal using Tmux. This terminal will already be sourced and can run any ros2 command
 
@@ -250,14 +250,15 @@ tmux kill-session
 
 ### iGPU/NVIDIA to Run Simulation
 
-1) Run these 2 commands manually or through the setup_sim.sh script in the scripts folder:
+**1) Run these 2 commands manually or through the setup_sim.sh script in the scripts folder:**
 
 ```bash
 . ~/rocker_venv/bin/activate
 rocker --nvidia --x11 --volume .:/sim_ws/src/f1tenth_gym_ros --volume /mnt/c/Users/<YOUR_USER>/f1tenth_gym_ros/scripts:/sim_ws --volume /mnt/c/Users/<YOUR_USER>/f1tenth_gym_ros/nodes:/sim_ws/src/nodes -- f1tenth_gym_ros
 ```
-<YOUR_USER> is the user on your PC
-#### 2) Run the run_sim.sh script by running:
+<YOUR_USER> is the user on your PC  
+
+**2) Run the run_sim.sh script by running:**
 
 if the node and package name are different enter:
 ```bash
@@ -280,7 +281,7 @@ After running this script you should see:
 RViz2 will also open on your computer  
 ![image](https://github.com/user-attachments/assets/e3505176-7fb8-43f1-904a-f9ce0a8bdcdb)
 
-#### 3) Use tmux kill-session and Ctrl + C to exit when finished
+**3) Use tmux kill-session and Ctrl + C to exit when finished**
 
 ```bash
 tmux kill-session
@@ -297,20 +298,20 @@ exit
 
 ![image](https://github.com/user-attachments/assets/cf8eeea2-b232-4a62-ba31-6c5af01241e2)
 
-Extra Notes)
+**Extra Notes)**
 
 **Make New Terminals:** Use "Ctrl + b" + "c" to create a new terminal using Tmux. This terminal will already be sourced and can run any ros2 command
 
 ![image](https://github.com/user-attachments/assets/8cc8fc1f-d42e-4829-9dbc-67b98a70ef2a)
 
 
-**### Nvidia Container Toolkit Setup: Rocker Alternative for NVIDIA GPU Users ONLY**
+### Nvidia Container Toolkit Setup: Rocker Alternative for NVIDIA GPU Users ONLY
 
 Prerequisites: Update the NVIDIA drivers for your GPU - https://www.nvidia.com/en-us/drivers/ 
 
 Link to Guide/Demo Video: https://youtu.be/gt_lfLW8lA0 
 
-Step 1: Install Docker on your WSL/Ubuntu Environment
+**1) Install Docker on your WSL/Ubuntu Environment**
 
 In order to use the nvidia-container-toolkit we need to have docker in our WSL environment as just running Docker Desktop on our Windows Machine won't give Docker access to our gpu.  
 
@@ -388,7 +389,7 @@ sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 ```
 
-Step 3: Verify that Docker has access to your GPU
+**2) Verify that Docker has access to your GPU**
 
 Enter the command
 
@@ -396,11 +397,11 @@ Enter the command
 nvidia-smi
 ```
 
-Step 4: Edit the docker-compose.yml (and run_sim.sh file if you are using my scripts) 
+**4) Edit the docker-compose.yml (and run_sim.sh file if you are using my scripts)**
 
 I provided the files in this GitHub repository all that is needed is for you to copy-paste the new code in if you followed my previous guide to installing scripts that you can use in the docker container.
 
-Step 5: Running the simulation
+**5) Running the simulation**
 
 First start all the containers with the following command:
 
