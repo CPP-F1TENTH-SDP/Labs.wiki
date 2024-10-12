@@ -157,7 +157,7 @@ There is also an alternative to rocker only for computers with an NVIDIA GPU cal
 
 Link to script + DockerFile/docker-compose.yml files: https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/v1.0_bash_scripts
 
-###Setup Steps for running the simulation on iGPU/NVIDIA or NOVNC:
+### Setup Steps for running the simulation on iGPU/NVIDIA or NOVNC:
 
 1) Place a nodes and scripts folder inside your f1tenth_gym_ros folder on your local PC
 
