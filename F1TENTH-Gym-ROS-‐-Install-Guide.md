@@ -9,16 +9,6 @@ Download:
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [Git](https://git-scm.com/downloads)
 
-## Windows Terminal (Optional)
-This is not required but may provide a better experience with tabs.
-
-Windows Terminal download link: https://apps.microsoft.com/detail/9N0DX20HK701?hl=en-us&gl=US
-
-Change the default Windows Console to the new Windows Terminal in `Settings > Default terminal application > Windows Terminal`.
-![image](https://github.com/CPP-F1TENTH-SDP/Labs/assets/135196190/eee20ae6-ea21-4b4d-adf1-49a7aedb8c04)
-
-Now whenever opening PowerShell, it will use the new Windows Terminal.
-
 ## iGPU/NVIDIA Install (Recommended)
 ### (Video Guide: https://youtu.be/AbwStv7PQ1A)
 _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
