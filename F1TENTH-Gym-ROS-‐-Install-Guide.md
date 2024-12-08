@@ -10,7 +10,7 @@ Download:
 - [Git](https://git-scm.com/downloads)
 
 ## iGPU/NVIDIA Install (Recommended)
-### (Video Guide: https://youtu.be/AbwStv7PQ1A)
+### Video Guide: https://youtu.be/AbwStv7PQ1A
 _**This method allows the simulation to utilize an integrated or NVIDIA GPU.**_
 
 1. Download and install Docker Desktop before installing WSL.
