@@ -123,7 +123,7 @@ ros2 run wall_follow wall_follow
 ```
 
 ## Lab 4 - gap_follow
-⚠️**INCOMPLETE**⚠️
+⚠️**Complete but Unoptimized**⚠️
 
 Download the latest `gap_follow.zip` from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
 
@@ -133,7 +133,7 @@ Run using:
 ```
 ros2 run gap_follow reactive_node
 ```
-## (NEW - 5/8/2024) Lab 6 - SLAM and Pure Pursuit 
+## Lab 6 - SLAM and Pure Pursuit 
 
 Download the latest 'my_f1tenth_bot' package from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/v1.0-lab6).
 
