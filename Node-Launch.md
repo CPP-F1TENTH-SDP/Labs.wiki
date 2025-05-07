@@ -135,16 +135,53 @@ ros2 run gap_follow reactive_node
 ```
 ## (NEW - 5/8/2024) Lab 6 - SLAM and Pure Pursuit 
 
-⚠️**VERY INCOMPLETE**⚠️
-
-Download the latest `SLAM_package.zip` from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases).
+Download the latest 'my_f1tenth_bot' package from [Releases](https://github.com/CPP-F1TENTH-SDP/Labs/releases/tag/v1.0-lab6).
 
 _Note: The correct download has a cube icon and lists the size of the file._
 
-Run using:
-```
- ros2 run SLAM_package log_waypoint
+If Using the Gazebo Simulator to provide SLAM and Localization:
 
+Run SLAM using:
+```
+ ros2 launch my_f1tenth_bot sim.launch.py
+```
+
+Create a map by driving across the map using the teleop_twist_keyboard or one of the movement nodes like wall_follow
+
+Save the map by running:
+```
+ros2 run nav2_map_server map_saver_cli -f /enter_the_path_location_where_you_want_the_map_saved
+```
+
+After running SLAM and saving the map, you need to run localization using AMCL and record the poses into a csv file using the csv_list.py
+
+Run Localization by running 3 commands:
+```
+ros2 launch my_f1tenth_bot localization.launch.py
+```
+Change the map:=variable to the file location of your saved SLAM map.
+```
+ros2 launch nav2_bringup localization_launch.py map:=/home/hayden/ros2_ws/src/my_f1tenth_bot/maps/levine.yaml use_sim_time:=True
+```
+
+```
+ros2 launch nav2_bringup navigation_launch.py use_sim_time:=True map_subscribe_transient_local:=True
+```
+
+After the csv file is created change the map_path and map_img_ext in the f1tenth_gym_ros/config/sim.yaml file.
+Change the map_path to where the saved SLAM map is.
+```
+map_path: '/sim_ws/src/nodes/my_f1tenth_bot/maps/levine'
+map_img_ext: '.pgm' 
+```
+
+Final Step: Run the f1tenth_gym_ros simulation and the pure_pursuit.py node
+
+```
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+```
+```
+ro2 run my_f1tenth_bot pure_pursuit.py
 ```
 
 ## Optimized launch settings and Scripts for Automatic Simulation Restart on Edits
